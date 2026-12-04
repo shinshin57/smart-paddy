@@ -1,0 +1,19 @@
+# /etc/systemd/system/line-gate.service に置く
+# <ユーザー名> を、app.py を動かすユーザーに置き換える
+[Unit]
+Description=RiceFlow LINE gate
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=<ユーザー名>
+WorkingDirectory=/home/<ユーザー名>/line_gate
+Environment=PORT=5001
+Environment=PYTHONUNBUFFERED=1
+# env.sh（秘密の値）を読み込んでから起動する。env.sh 自体は公開しない
+ExecStart=/bin/bash -c 'source ./env.sh && exec ./.venv/bin/python app.py'
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

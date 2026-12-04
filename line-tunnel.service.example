@@ -1,0 +1,15 @@
+# /etc/systemd/system/line-tunnel.service に置く
+# <ユーザー名> を、app.py を動かすユーザーに置き換える
+[Unit]
+Description=RiceFlow Cloudflare tunnel
+After=network-online.target line-gate.service
+Wants=network-online.target
+
+[Service]
+User=<ユーザー名>
+ExecStart=/home/<ユーザー名>/line_gate/start_tunnel.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,30 @@
+# 秘密情報（値は env.sh.example を見本にして各自で作る）
+env.sh
+.env
+*.env
+
+# 実データ・個人情報
+line_user.json
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.csv
+
+# 認証ファイル（Cloudflare / Tailscale など）
+.cloudflared/
+*.pem
+cert.pem
+*credentials*.json
+
+# 実行時に作られるもの
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+.lgd-nfy*
+
+# 古い版・バックアップ
+*.bak
+*.bak[0-9]*

@@ -1,0 +1,3 @@
+# /etc/sudoers.d/riceflow-shutdown に置く（必ず sudo visudo -f /etc/sudoers.d/riceflow-shutdown で編集する）
+# <ユーザー名> を、app.py を動かすユーザーに置き換える。shutdown -h now だけをパスワードなしで許可する。
+<ユーザー名> ALL=(root) NOPASSWD: /usr/sbin/shutdown -h now
